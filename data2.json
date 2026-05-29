@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "appCode": "COM",
+    "adoProject": "FDH.com",
+    "subscription": "f7fc5650-266d-4e33-8e68-5cda6dee005b",
+    "resourceGroup": "a3pccomADSrsg01t",
+    "analysisDate": "2026-05-22",
+    "metricWindow": "14 days"
+  },
+  "inventory": {
+    "totalTaggedResources": 72,
+    "metrizableResources": 30,
+    "resourceTypes": {
+      "appServicePlans": ["A3PCADSASP01T (I2v2 x5)", "A3PCADSASP02T (I1v2 x3)", "A3PCADSASP03T (I1v2 x3)"],
+      "sqlDatabases": ["FDHADS on a3pcADSpsq01t (GP_Gen5 2vCores)"],
+      "appGateways": ["A3PCADSAGW02ET"],
+      "storageAccounts": ["a3pcADSstr01t", "a3pcADSstr02t", "a4pcdrADSstr01t"],
+      "appServices": 20,
+      "appServiceEnvironment": "A3PCADSASE01T"
+    }
+  },
+  "metrics": {
+    "A3PCADSASP01T": {"cpu_avg": 9.4, "cpu_max": 100, "mem_avg": 55.2, "mem_max": 61.3, "instances": 5, "sku": "I2v2"},
+    "A3PCADSASP02T": {"cpu_avg": 6.1, "cpu_max": 71, "mem_avg": 33.9, "mem_max": 38, "instances": 3, "sku": "I1v2"},
+    "A3PCADSASP03T": {"cpu_avg": 1.2, "cpu_max": 57.8, "mem_avg": 30.1, "mem_max": 35.3, "instances": 3, "sku": "I1v2"},
+    "FDHADS_SQL": {"cpu_avg": 0.001, "cpu_max": 1.5, "storage_pct": 6, "tier": "GP_Gen5", "vCores": 2},
+    "A3PCADSAGW02ET": {"throughput_bps": 57000, "connections": 18000},
+    "zeroTrafficSites": [
+      "FDHADS-COVEOSEARCH", "FDHADS-DSS-DELIVERY-TRIGGER-FUNCTION",
+      "FDHADS-FSFS-CARD-PC", "FDHADS-ITC-FUNCTION",
+      "FDHADS-OFFICE-LISTING-PC", "FDHADS-PRICING-SERVICE-PC",
+      "FDHADS-PRIVACY-OPT-OUT-PC", "FDHADS-STS-FUNCTION",
+      "FDHADS-TAX-ESTIMATOR-FUNCTION", "FDHADS-DSS-CENTER-ZIP-SERVICE"
+    ]
+  },
+  "reADSmendations": [
+    {"resource": "A3PCADSASP01T", "action": "Reduce from 5 to 3 instances + enable autoscale", "savings_monthly": 1338, "risk": "Medium"},
+    {"resource": "A3PCADSASP02T", "action": "Reduce from 3 to 2 instances", "savings_monthly": 335, "risk": "Low"},
+    {"resource": "A3PCADSASP03T", "action": "Reduce from 3 to 1 instance (severely underutilized)", "savings_monthly": 670, "risk": "Low"},
+    {"resource": "FDHADS SQL DB", "action": "Convert GP_Gen5 to GP_S_Gen5 serverless", "savings_monthly": 300, "risk": "Low"}
+  ],
+  "summary": {"totalReADSmendations": 4, "monthlySavings": 2643, "annualSavings": 31716}
+}

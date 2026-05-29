@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "appCode": "DYD",
+    "adoProject": "DYS.DYD",
+    "subscription": "f9d70890-e380-43b5-a85c-6572b1990e3b",
+    "resourceGroup": "a3pcDYDrsg01t",
+    "analysisDate": "2026-05-22",
+    "metricWindow": "14 days"
+  },
+  "inventory": {
+    "totalTaggedResources": 72,
+    "metrizableResources": 30,
+    "resourceTypes": {
+      "appServicePlans": ["A245DSSASP01T (I2v2 x5)", "A3PCTRYASP02T (I1v2 x3)", "A3PCfdfdASP03T (I1v2 x3)"],
+      "sqlDatabases": ["XYZEERE on a3pcDSDFpsq01t (GP_Gen5 2vCores)"],
+      "appGateways": ["A3PCktyAGW02ET"],
+      "storageAccounts": ["a3pcYDYstr01t", "a3pcdsdstr02t", "a4pcdrDYDstr01t"],
+      "appServices": 20,
+      "appServiceEnvironment": "A3PCDYDASE01T"
+    }
+  },
+  "metrics": {
+    "A3PCDYDASP01T": {"cpu_avg": 9.4, "cpu_max": 100, "mem_avg": 55.2, "mem_max": 61.3, "instances": 5, "sku": "I2v2"},
+    "A3PCDYDASP02T": {"cpu_avg": 6.1, "cpu_max": 71, "mem_avg": 33.9, "mem_max": 38, "instances": 3, "sku": "I1v2"},
+    "A3PCDYDASP03T": {"cpu_avg": 1.2, "cpu_max": 57.8, "mem_avg": 30.1, "mem_max": 35.3, "instances": 3, "sku": "I1v2"},
+    "HRBDYD_SQL": {"cpu_avg": 0.001, "cpu_max": 1.5, "storage_pct": 6, "tier": "GP_Gen5", "vCores": 2},
+    "A3PCDYDAGW02ET": {"throughput_bps": 57000, "connections": 18000},
+    "zeroTrafficSites": [
+      "DYJDYD-COVEOSEARCH", "DYJDYD-EEP-DELIVERY-TRIGGER-FUNCTION",
+      "DYJDYD-EMERALD-CARD-PC", "DYJDYD-ITC-FUNCTION",
+      "DYJDYD-OFFICE-LISTING-PC", "DYJDYD-PRICING-SERVICE-PC",
+      "DYJDYD-PRIVACY-OPT-OUT-PC", "DYJDYD-STS-FUNCTION",
+      "DYJDYD-TAX-ESTIMATOR-FUNCTION", "DYJDYD-WORK-CENTER-ZIP-SERVICE"
+    ]
+  },
+  "reDYDmendations": [
+    {"resource": "A3PCDYDASP01T", "action": "Reduce from 5 to 3 instances + enable autoscale", "savings_monthly": 1338, "risk": "Medium"},
+    {"resource": "A3PCDYDASP02T", "action": "Reduce from 3 to 2 instances", "savings_monthly": 335, "risk": "Low"},
+    {"resource": "A3PCDYDASP03T", "action": "Reduce from 3 to 1 instance (severely underutilized)", "savings_monthly": 670, "risk": "Low"},
+    {"resource": "DYJDYD SQL DB", "action": "Convert GP_Gen5 to GP_S_Gen5 serverless", "savings_monthly": 300, "risk": "Low"}
+  ],
+  "summary": {"totalReDYDmendations": 4, "monthlySavings": 2643, "annualSavings": 31716}
+}

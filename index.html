@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Azure Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1 class="main-title">
+    Azure Resource Dashboard
+</h1>
+
+<div class="top-controls">
+
+    <div class="control-icon">
+        <i class="fa-solid fa-table-cells-large"></i>
+    </div>
+
+    <label for="appSelect">Select Application</label>
+
+    <select id="appSelect">
+        <option value="data.json">COM Application</option>
+        <option value="data2.json">DYD Application</option>
+    </select>
+
+</div>
+
+
+<div class="legend">
+
+    <span class="legend-item low-badge">
+        🔴 Low Usage (<15%)
+    </span>
+
+    <span class="legend-item medium-badge">
+        🟡 Medium (15–30%)
+    </span>
+
+    <span class="legend-item high-badge">
+        🟢 High (>30%)
+    </span>
+
+</div>
+<div id="summary">
+
+    <!-- CARD 1 -->
+    <div class="card blue-card">
+
+        <div class="icon-circle blue-icon">
+            <i class="fa-solid fa-server"></i>
+        </div>
+
+        <div class="card-content">
+            <h3>Total Resources</h3>
+            <p id="total"></p>
+        </div>
+
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card purple-card">
+
+        <div class="icon-circle purple-icon">
+            <i class="fa-solid fa-chart-column"></i>
+        </div>
+
+        <div class="card-content">
+            <h3>Underutilized</h3>
+            <p id="underutilized"></p>
+        </div>
+
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card green-card">
+
+        <div class="icon-circle green-icon">
+            <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+
+        <div class="card-content">
+            <h3>Total Savings</h3>
+            <p>$<span id="savings"></span></p>
+        </div>
+
+      </div>
+<!-- CARD 4 -->
+<div class="card orange-card">
+
+    <div class="icon-circle orange-icon">
+        <i class="fa-solid fa-calendar"></i>
+    </div>
+
+    <div class="card-content">
+        <h3>Annual Savings</h3>
+        <p>$<span id="annualSavings"></span></p>
+    </div>
+
+</div>
+</div>
+<div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search resources..."
+    >
+
+</div>
+
+</div>
+
+<div class="recommendation-wrapper">
+<h2>Recommendations</h2>
+<table id="recommendationTable">
+  <thead>
+    <tr>
+      <th>Resource</th>
+      <th>Action</th>
+      <th>Monthly Savings ($)</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+</div>
+
+<div class="resource-wrapper">
+
+    <h2>Resource Utilization</h2>
+<table id="resourceTable">
+    <thead>
+        <tr>
+            <th>Resource Name</th>
+            <th>CPU Avg (%)</th>
+            <th>Memory Avg (%)</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+</div>
+
+<div class="charts-container">
+
+    <!-- CPU CHART -->
+    <div class="chart-card">
+
+        <h2>CPU Usage Chart</h2>
+
+        <canvas id="cpuChart"></canvas>
+
+    </div>
+
+    <!-- MEMORY CHART -->
+    <div class="chart-card">
+
+        <h2>Memory Usage Chart</h2>
+
+        <canvas id="memoryChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</div>
+</body>
+</html>
